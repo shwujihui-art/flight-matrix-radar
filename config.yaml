@@ -15,7 +15,7 @@ matrix:
     - { code: SYD, name: 悉尼 }
 
   destinations:
-    - { code: PVG, name: 上海, alert_threshold: 3500 }
+    - { code: PVG, name: 上海, alert_threshold: 2000 }
 
 # 单程专项监控：上海（PVG）→ 伦敦 / 悉尼 / 墨尔本 / 里斯本
 routes:
