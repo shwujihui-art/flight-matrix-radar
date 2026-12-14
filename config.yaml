@@ -24,6 +24,45 @@ routes:
   - { from: PVG, from_name: 上海, to: MEL, to_name: 墨尔本, alert_threshold: 2500, group: oneway_pvg_out }
   - { from: PVG, from_name: 上海, to: LIS, to_name: 里斯本, alert_threshold: 3500, group: oneway_pvg_out }
 
+  # 专项监控：里斯本(LIS) → 上海(PVG) 2027-06-20 至 2027-07-20（每2-3天抽样，共13个日期）
+  - from: LIS
+    from_name: 里斯本
+    to: PVG
+    to_name: 上海
+    alert_threshold: 3800
+    group: summer_lis_pvg_out
+    dates:
+      - "2027-06-20"
+      - "2027-06-22"
+      - "2027-06-25"
+      - "2027-06-28"
+      - "2027-07-01"
+      - "2027-07-04"
+      - "2027-07-07"
+      - "2027-07-10"
+      - "2027-07-12"
+      - "2027-07-15"
+      - "2027-07-18"
+      - "2027-07-20"
+
+  # 专项监控：上海(PVG) → 里斯本(LIS) 2027-08-10 至 2027-08-25（每1-2天抽样，共10个日期）
+  - from: PVG
+    from_name: 上海
+    to: LIS
+    to_name: 里斯本
+    alert_threshold: 3800
+    group: summer_pvg_lis_back
+    dates:
+      - "2027-08-10"
+      - "2027-08-12"
+      - "2027-08-14"
+      - "2027-08-16"
+      - "2027-08-18"
+      - "2027-08-20"
+      - "2027-08-22"
+      - "2027-08-24"
+      - "2027-08-25"
+
 platforms:
   - ctrip_cal
   # - gflights  # GitHub Actions 节点易触发 Google Flights 限流导致超时；若国外始发无数据可尝试在本地取消注释运行
